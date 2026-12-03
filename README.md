@@ -1,15 +1,38 @@
-# AUXILIARY STEERING SYSTEM FOR REDUCING TRAFFIC ACCIDENTS THROUGH COLLISION WARNING ALERT
-![Imagem1](https://github.com/Gabriel-sci/FCW-project/assets/125495002/1df43293-93ed-4fab-976c-068b6c16234d)
+# Forward Collision Warning (FCW) with YOLOv5 on Raspberry Pi 4
 
-# Abstract
-This Project is part of a undergraduate research on DRIVING ASSISTANCE SYSTEM TO REDUCE TRAFFIC ACCIDENTS BY MEANS OF COLLISION AVOIDANCE ALERTS, promoted by Mackenzie Presbyterian University. The goal is to develop a low cost, embeeded collision warning system, with Raspberry Pi 4 using Yolov5 with the Pi camera, for object detection. To do so the relative speed (km/h) with other vehicles is calculated by the system.
+Low-cost embedded system that warns drivers of a possible frontal collision, designed to be installed in older vehicles. Undergraduate research project at Mackenzie Presbyterian University, advised by Prof. Antônio Newton Licciardi Junior.
 
-# Instructions
-To test the program, download the yolov5 required packages through the cmd, 
-using this command: pip install -r https://raw.githubusercontent.com/ultralytics/yolov5/master/requirements.txt
+![Project image](https://github.com/Gabriel-sci/FCW-project/assets/125495002/1df43293-93ed-4fab-976c-068b6c16234d)
 
-The code developed is in the application.py file.
+## Problem
+Driver inattention is a major cause of traffic accidents, and cars with factory-installed driver assistance systems (ADAS) are out of reach for much of the Brazilian population.
 
-The trained yolov5 model was exported to .onnx file in order to achieve better fps performance on CPU, and it is available as model.onnx
+## How it works
+1. The Pi Camera captures the road ahead.
+2. A YOLOv5n model detects vehicles.
+3. The system estimates their relative speed (km/h).
+4. An alert is raised when there is a risk of collision.
 
-The dataset used to train the yolov5 model network is available in roboflow: https://universe.roboflow.com/ic-8viu9/fcw_dataset
+## Tech stack
+Python, YOLOv5n, OpenCV, ONNX, Raspberry Pi 4, Pi Camera
+
+## Model
+- Trained for 150 epochs with a batch size of 4
+- Exported to ONNX (`model.onnx`) for faster CPU inference
+- Dataset: [FCW dataset on Roboflow](https://universe.roboflow.com/ic-8viu9/fcw_dataset)
+
+## Getting started
+```bash
+git clone https://github.com/Gabriel-sci/FCW-project.git
+cd FCW-project
+pip install -r https://raw.githubusercontent.com/ultralytics/yolov5/master/requirements.txt
+python application.py
+```
+
+## Results and limitations
+- Object detection performed well on the trained classes.
+- Relative speed estimation worked in CPU tests.
+- On the Raspberry Pi 4 the frame rate was about 2.5 FPS, still too low for efficient real-time use.
+
+## Next steps
+- Increase the frame rate on embedded hardware (lighter model or hardware accelerator).
