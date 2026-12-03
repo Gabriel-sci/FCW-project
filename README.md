@@ -4,6 +4,14 @@ Low-cost embedded system that warns drivers of a possible frontal collision, des
 
 ![Project image](https://github.com/Gabriel-sci/FCW-project/assets/125495002/1df43293-93ed-4fab-976c-068b6c16234d)
 
+## Research publication
+
+The research behind this project is documented in the following publication:
+
+**Sistema Auxiliar de Direção para Diminuição de Acidentes de Trânsito por Meio de Alerta Anticolisão**
+
+[Read the article on ResearchGate](https://www.researchgate.net/publication/376647335_SISTEMA_AUXILIAR_DE_DIRECAO_PARA_DIMINUICAO_DE_ACIDENTES_DE_TRANSITO_POR_MEIO_DE_ALERTA_ANTICOLISAO)
+
 ## Problem
 Driver inattention is a major cause of traffic accidents, and cars with factory-installed driver assistance systems (ADAS) are out of reach for much of the Brazilian population.
 
